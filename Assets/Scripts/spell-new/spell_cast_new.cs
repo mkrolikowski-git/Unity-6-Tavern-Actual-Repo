@@ -1,313 +1,290 @@
 ﻿using UnityEngine;
 using FMOD.Studio; // Wymagane dla PLAYBACK_STATE
-using FMODUnity;   // Wymagane dla RuntimeManager
-using System.Collections;
-// Usunięto: using Unity.VisualScripting;
+using FMODUnity;   // Wymagane dla RuntimeManager
 
 public class spell_cast_new : MonoBehaviour
 {
-    // --- KONFIGURACJA ZAKLĘCIA (WIZUALNA I FIZYCZNA) ---
-    public float chargeTime = 0.5f;
-    public GameObject spellPrefab;
-    public Transform spellSpawnPoint;
-    public float spellShootForce = 20f;
-    public Color chargeStartColor = Color.black;
-    public Color chargeEndColor = new Color(1f, 0.6235f, 0f);
-    public string chargedChildName = "ChargedFX";
-    public AnimationCurve chargeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    // --- KONFIGURACJA ZAKLĘCIA (WIZUALNA I FIZYCZNA) ---
+    public GameObject spellPrefab;          // Jeden prefab: ogień w ręce i lecący fireball
+    public Transform spellSpawnPoint;
+    public float spellShootForce = 20f;
+    public float fireAppearDuration = 0.2f; // Jak szybko ogień ma się wyłonić (skalowanie 0 -> 1)
 
-    // --- ZMIENNE PRYWATNE (STAN) ---
-    private float chargeTimer = 0f;
-    private float scaleValue = 0f;
-    private SpellState currentState = SpellState.Idle;
-    
-    // Referencje do obiektu pocisku
-    private GameObject currentSpellInstance;
-    private Rigidbody currentSpellRb;
-    private Transform currentVfxTransform;
-    private ParticleSystem currentParticleSystem;
-    private GameObject chargedChildInstance;
+    [Header("Efekty Ładowania (Eoka)")]
+    public GameObject sparkPrefab;          // Prefab particli iskier (bez Loopa)
+    public int sparkCount = 3;              // Liczba iskier (1. od razu, 2. po 1s, 3. po 2s)
+    public float sparkInterval = 1f;        // Odstęp czasowy między iskrami (w sekundach)
+    public float sparkLifetime = 1.5f;      // Po jakim czasie obiekt iskry ma zostać usunięty
 
-    // --- INTEGRACJA AUDIO FMOD ---
-    private AudioSystem audioSystem;
-    private PLAYBACK_STATE audioPbState;
-    private const string STOPPED_STATE = "STOPPED"; 
+    // --- ZMIENNE PRYWATNE (STAN) ---
+    private float chargeTimer = 0f;
+    private float nextSparkTime = 0f;
+    private int sparksEmitted = 0;
+    private SpellState currentState = SpellState.Idle;
+
+    // Referencje i animacja pojawiania się zaklęcia
+    private GameObject currentSpellInstance;
+    private Rigidbody currentSpellRb;
+    private Collider currentSpellCollider;
+    private Vector3 spellTargetScale = Vector3.one;
+    private float fireAppearTimer = 0f;
+
+    // --- INTEGRACJA AUDIO FMOD ---
+    private AudioSystem audioSystem;
+    private PLAYBACK_STATE audioPbState;
+    private const string STOPPED_STATE = "STOPPED";
     private bool isAudioInitialized = false; // FLAGA BEZPIECZEŃSTWA
 
-    enum SpellState
-    {
-        Idle,
-        Charging,
-        Holding
-    }
+    enum SpellState
+    {
+        Idle,
+        Charging,
+        Holding
+    }
 
-    // Wykonuje się przed Start() - idealne do pobierania referencji do singletonów
-    void Awake() 
-    {
-        // 1. POBIERANIE AUDIO SYSTEM
-        audioSystem = FindObjectOfType<AudioSystem>();
+    void Awake()
+    {
+        // 1. POBIERANIE AUDIO SYSTEM
+        audioSystem = FindObjectOfType<AudioSystem>();
 
-        if (audioSystem == null)
-        {
-            Debug.LogWarning("POMOCNIK: Wymagany skrypt AudioSystem nie został znaleziony na scenie. Kontynuuję bez audio.");
-            return; 
-        }
+        if (audioSystem == null)
+        {
+            Debug.LogWarning("POMOCNIK: Wymagany skrypt AudioSystem nie został znaleziony na scenie. Kontynuuję bez audio.");
+            return;
+        }
 
-        // 2. TWORZENIE INSTANCJI DŹWIĘKU 
-        // POPRAWKA BŁĘDU CS1061: Zamiast isValid() sprawdzamy, czy Path w EventReference jest pusty.
+        // 2. TWORZENIE INSTANCJI DŹWIĘKU
         if (!string.IsNullOrEmpty(audioSystem.spellEvent.Path))
         {
-             audioSystem.SpellSound = RuntimeManager.CreateInstance(audioSystem.spellEvent);
-            isAudioInitialized = true; 
+            audioSystem.SpellSound = RuntimeManager.CreateInstance(audioSystem.spellEvent);
+            isAudioInitialized = true;
         }
         else
         {
             Debug.LogWarning("POMOCNIK: Brak przypisanego FMOD Eventu dla zaklęcia lub Event jest niepoprawny. Kontynuuję bez audio.");
         }
-    }
+    }
 
-    void Update()
-    {
-        switch (currentState)
-        {
-            case SpellState.Idle:
-                HandleIdleState();
-                break;
-            case SpellState.Charging:
-                HandleChargingState();
-                break;
-            case SpellState.Holding:
-                HandleHoldingState();
-                break;
-        }
-        
-        // Aktualizacja atrybutów 3D dla dźwięku - wywołuj tylko, jeśli jest inicjalizacja
-        if (isAudioInitialized)
-            audioSystem.SpellSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform));
-    }
+    void Update()
+    {
+        switch (currentState)
+        {
+            case SpellState.Idle:
+                HandleIdleState();
+                break;
+            case SpellState.Charging:
+                HandleChargingState();
+                break;
+            case SpellState.Holding:
+                HandleHoldingState();
+                break;
+        }
 
-    void HandleIdleState()
-    {
-        if (Input.GetMouseButtonDown(0))
-        {
+        // Aktualizacja atrybutów 3D dla dźwięku
+        if (isAudioInitialized)
+            audioSystem.SpellSound.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform));
+    }
+
+    void HandleIdleState()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
             bool shouldStartCharging = true;
-            
+
             if (isAudioInitialized)
             {
-                // --- LOGIKA AUDIO: SPRAWDZENIE STANU ODTWARZANIA ---
                 audioSystem.SpellSound.getPlaybackState(out audioPbState);
-                
-                // Kontynuuj ładowanie tylko, jeśli dźwięk jest zatrzymany (i audio działa)
-                if (audioPbState.ToString() != STOPPED_STATE) 
+
+                if (audioPbState.ToString() != STOPPED_STATE)
                 {
                     shouldStartCharging = false;
                 }
             }
-            
-            if (shouldStartCharging) 
+
+            if (shouldStartCharging)
             {
-                chargeTimer = 0f;
-                currentState = SpellState.Charging;
-                SpawnSpell();
-                
-                // --- LOGIKA AUDIO: ODPALENIE DŹWIĘKU (tylko jeśli jest inicjalizacja) ---
+                chargeTimer = 0f;
+                sparksEmitted = 0;
+                nextSparkTime = sparkInterval;
+                currentState = SpellState.Charging;
+
+                // 1. iskra od razu przy kliknięciu
+                SpawnSpark();
+
+                // --- LOGIKA AUDIO: ODPALENIE DŹWIĘKU ---
                 if (isAudioInitialized)
-                    audioSystem.SpellCast();
+                    audioSystem.SpellCast();
+
+                if (sparksEmitted >= sparkCount)
+                {
+                    EnterHoldingState();
+                }
             }
-        }
-    }
+        }
+    }
 
-    void HandleChargingState()
-    {
-        if (Input.GetMouseButton(0))
-        {
-            chargeTimer += Time.deltaTime;
-            FollowSpawnPoint();
-            float t = Mathf.Clamp01(chargeTimer / chargeTime);
-            scaleValue = chargeCurve.Evaluate(t);
-            UpdateChargingVfx(t);
+    void HandleChargingState()
+    {
+        if (Input.GetMouseButton(0))
+        {
+            chargeTimer += Time.deltaTime;
 
-            if (chargeTimer >= chargeTime && currentState != SpellState.Holding)
-            {
-                currentState = SpellState.Holding;
-                SetFullyChargedVfx();
-            }
-        }
+            if (chargeTimer >= nextSparkTime)
+            {
+                SpawnSpark();
+                nextSparkTime += sparkInterval;
 
-        if (Input.GetMouseButtonUp(0))
-        {
-            if (chargeTimer >= chargeTime)
-            {
-                FireSpell("released at end of CHARGING");
-            }
-            else
-            {
-                CancelSpell();
-                // --- LOGIKA AUDIO: Anulowanie przy wczesnym puszczeniu ---
-                if (isAudioInitialized)
-                    audioSystem.SpellCancel();
-            }
-            
-            // --- LOGIKA AUDIO: Zatrzymanie głównego dźwięku ładowania po każdym zakończeniu ---
+                if (sparksEmitted >= sparkCount)
+                {
+                    EnterHoldingState();
+                }
+            }
+        }
+
+        // Puszczenie LPM przed pojawieniem się ognia = anulowanie
+        if (Input.GetMouseButtonUp(0))
+        {
+            CancelSpell();
+
             if (isAudioInitialized)
-                audioSystem.SpellRelease();
-
-            chargeTimer = 0f;
-            currentState = SpellState.Idle;
-        }
-
-        // Dodatkowy warunek do obsługi anulowania przez PPM
-        if (Input.GetMouseButtonDown(1))
-        {
-            CancelSpell();
-            
-            // --- LOGIKA AUDIO: Anulowanie PPM (poprawka logiki) ---
-            if (isAudioInitialized)
             {
-                audioSystem.SpellCancel(); 
-                audioSystem.SpellRelease();
-            }
-                
-            
-            chargeTimer = 0f;
-            currentState = SpellState.Idle;
-        }
-    }
-
-    void HandleHoldingState()
-    {
-        FollowSpawnPoint();
-        scaleValue = 0.2f;
-
-        if (Input.GetMouseButtonUp(0))
-        {
-            FireSpell("released during HOLDING");
-            
-            // --- LOGIKA AUDIO: ZATRZYMANIE DŹWIĘKU ---
-            if (isAudioInitialized)
-                audioSystem.SpellRelease();
-            
-            chargeTimer = 0f;
-            currentState = SpellState.Idle;
-        }
-
-        if (Input.GetMouseButtonDown(1))
-        {
-            // ANULOWANIE 2: Naciśnięcie PPM z naładowanym zaklęciem
-            CancelSpell();
-            
-            // --- LOGIKA AUDIO: Anulowanie PPM (poprawka logiki) ---
-            if (isAudioInitialized)
-            {
-                audioSystem.SpellCancel(); 
+                audioSystem.SpellCancel();
                 audioSystem.SpellRelease();
             }
 
-            chargeTimer = 0f;
-            currentState = SpellState.Idle;
-        }
-    }
+            chargeTimer = 0f;
+            currentState = SpellState.Idle;
+        }
+
+        // Anulowanie przez PPM
+        if (Input.GetMouseButtonDown(1))
+        {
+            CancelSpell();
+
+            if (isAudioInitialized)
+            {
+                audioSystem.SpellCancel();
+                audioSystem.SpellRelease();
+            }
+
+            chargeTimer = 0f;
+            currentState = SpellState.Idle;
+        }
+    }
+
+    void EnterHoldingState()
+    {
+        currentState = SpellState.Holding;
+        SpawnSpell();
+    }
+
+    void HandleHoldingState()
+    {
+        UpdateFireAppearScale();
+
+        if (Input.GetMouseButtonUp(0))
+        {
+            FireSpell();
+
+            if (isAudioInitialized)
+                audioSystem.SpellRelease();
+
+            chargeTimer = 0f;
+            currentState = SpellState.Idle;
+        }
+
+        if (Input.GetMouseButtonDown(1))
+        {
+            CancelSpell();
+
+            if (isAudioInitialized)
+            {
+                audioSystem.SpellCancel();
+                audioSystem.SpellRelease();
+            }
+
+            chargeTimer = 0f;
+            currentState = SpellState.Idle;
+        }
+    }
+
+    void SpawnSpark()
+    {
+        sparksEmitted++;
+        if (sparkPrefab == null || spellSpawnPoint == null) return;
+
+        GameObject spark = Instantiate(sparkPrefab, spellSpawnPoint.position, spellSpawnPoint.rotation);
+        Destroy(spark, sparkLifetime);
+    }
 
     void SpawnSpell()
-    {
-        if (spellPrefab == null || spellSpawnPoint == null) return;
+    {
+        if (spellPrefab == null || spellSpawnPoint == null) return;
 
-        currentSpellInstance = Instantiate(spellPrefab, spellSpawnPoint.position, spellSpawnPoint.rotation);
-        
-        // ... (Reszta logiki SpawnSpell bez zmian) ...
-        currentSpellRb = currentSpellInstance.GetComponent<Rigidbody>();
-        if (currentSpellRb != null)
-            currentSpellRb.isKinematic = true;
+        currentSpellInstance = Instantiate(spellPrefab, spellSpawnPoint.position, spellSpawnPoint.rotation);
+        
+        // Podpinamy pod spellSpawnPoint, żeby zaklęcie płynnie podążało za dłonią bez drgań
+        currentSpellInstance.transform.SetParent(spellSpawnPoint, true);
 
-        currentParticleSystem = currentSpellInstance.GetComponentInChildren<ParticleSystem>();
-        if (currentParticleSystem != null)
-        {
-            currentVfxTransform = currentParticleSystem.transform;
-            currentVfxTransform.localScale = Vector3.zero;
-            var main = currentParticleSystem.main;
-            main.startColor = chargeStartColor;
-        }
+        currentSpellRb = currentSpellInstance.GetComponentInChildren<Rigidbody>();
+        if (currentSpellRb != null)
+            currentSpellRb.isKinematic = true;
 
-        chargedChildInstance = null;
-        if (!string.IsNullOrEmpty(chargedChildName))
-        {
-            Transform child = currentSpellInstance.transform.Find(chargedChildName);
-            if (child != null)
-            {
-                chargedChildInstance = child.gameObject;
-                chargedChildInstance.SetActive(false);
-            }
-        }
-    }
+        // Wyłączamy collider na czas trzymania w ręce
+        currentSpellCollider = currentSpellInstance.GetComponentInChildren<Collider>();
+        if (currentSpellCollider != null)
+            currentSpellCollider.enabled = false;
 
-    void FollowSpawnPoint()
-    {
-        if (currentSpellInstance == null || spellSpawnPoint == null) return;
+        spellTargetScale = currentSpellInstance.transform.localScale;
+        currentSpellInstance.transform.localScale = Vector3.zero;
+        fireAppearTimer = 0f;
+    }
 
-        currentSpellInstance.transform.position = spellSpawnPoint.position;
-        currentSpellInstance.transform.rotation = spellSpawnPoint.rotation;
-    }
+    void UpdateFireAppearScale()
+    {
+        if (currentSpellInstance == null) return;
 
-    void UpdateChargingVfx(float t)
-    {
-        if (currentVfxTransform != null)
-            currentVfxTransform.localScale = Vector3.one * scaleValue;
+        if (fireAppearTimer < fireAppearDuration)
+        {
+            fireAppearTimer += Time.deltaTime;
+            float t = Mathf.Clamp01(fireAppearTimer / fireAppearDuration);
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+            currentSpellInstance.transform.localScale = Vector3.Lerp(Vector3.zero, spellTargetScale, smoothT);
+        }
+    }
 
-        if (currentParticleSystem != null)
-        {
-            var main = currentParticleSystem.main;
-            main.startColor = Color.Lerp(chargeStartColor, chargeEndColor, t);
-        }
-    }
+    void FireSpell()
+    {
+        if (currentSpellInstance == null) return;
 
-    void SetFullyChargedVfx()
-    {
-        if (currentVfxTransform != null)
-            currentVfxTransform.localScale = Vector3.one;
+        currentSpellInstance.transform.localScale = spellTargetScale;
 
-        if (currentParticleSystem != null)
-        {
-            var main = currentParticleSystem.main;
-            main.startColor = chargeEndColor;
-        }
+        // Odpinamy od dłoni przed wystrzeleniem
+        currentSpellInstance.transform.SetParent(null, true);
 
-        if (chargedChildInstance != null)
-            chargedChildInstance.SetActive(true);
-    }
+        if (currentSpellCollider != null)
+            currentSpellCollider.enabled = true;
 
-    void FireSpell(string reason)
-    {
-        if (currentSpellInstance == null) return;
+        if (currentSpellRb != null)
+        {
+            currentSpellRb.isKinematic = false;
+            Vector3 shootDir = spellSpawnPoint != null ? spellSpawnPoint.forward : transform.forward;
+            currentSpellRb.linearVelocity = shootDir * spellShootForce;
+        }
 
-        // Odpięcie od rodzica i wystrzelenie
-        if (currentSpellRb != null)
-        {
-            currentSpellInstance.transform.SetParent(null);
-            currentSpellRb.isKinematic = false;
+        currentSpellInstance = null;
+        currentSpellRb = null;
+        currentSpellCollider = null;
+    }
 
-            Vector3 shootDir = spellSpawnPoint != null ? spellSpawnPoint.forward : transform.forward;
-            currentSpellRb.linearVelocity = shootDir * spellShootForce;
-        }
-        
-        // Zniszczenie obiektu po czasie życia pocisku (zdefiniowane w innym skrypcie/prefabie)
-        // Zakładamy, że to już obsługuje Spell_new.cs lub inna logika
-
-        currentSpellInstance = null;
-        currentSpellRb = null;
-        currentParticleSystem = null;
-        currentVfxTransform = null;
-        chargedChildInstance = null;
-    }
-
-    void CancelSpell()
-    {
-        if (currentSpellInstance != null)
-            Destroy(currentSpellInstance);
-
-        currentSpellInstance = null;
-        currentSpellRb = null;
-        currentParticleSystem = null;
-        currentVfxTransform = null;
-        chargedChildInstance = null;
-    }
+    void CancelSpell()
+    {
+        if (currentSpellInstance != null)
+        {
+            Destroy(currentSpellInstance);
+            currentSpellInstance = null;
+            currentSpellRb = null;
+            currentSpellCollider = null;
+        }
+    }
 }

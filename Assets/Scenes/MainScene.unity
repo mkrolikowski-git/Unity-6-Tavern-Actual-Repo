@@ -941,37 +941,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f34b02876223b849b1d4e1c2a4ebd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chargeTime: 0.5
   spellPrefab: {fileID: 2972392977303283589, guid: 11c9a5d587e034e43a68d4ebfb901206, type: 3}
   spellSpawnPoint: {fileID: 477513549}
   spellShootForce: 50
-  chargeStartColor: {r: 0, g: 0, b: 0, a: 1}
-  chargeEndColor: {r: 0.8784314, g: 0.14509802, b: 0.7944661, a: 1}
-  chargedChildName: ChargedFX
-  chargeCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  fireAppearDuration: 0.2
+  sparkPrefab: {fileID: 4503612902121041701, guid: 5a936c83b1746f14f9100db745e94f04, type: 3}
+  sparkCount: 3
+  sparkInterval: 0.5
+  sparkLifetime: 1
 --- !u!1 &239062190
 GameObject:
   m_ObjectHideFlags: 0
