@@ -941,8 +941,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f34b02876223b849b1d4e1c2a4ebd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chargeTime: 2
-  spellPrefab: {fileID: 4380918445339287248, guid: bc636f3c0697c124c99a64c6f3eb537b, type: 3}
+  chargeTime: 0.5
+  spellPrefab: {fileID: 2972392977303283589, guid: 11c9a5d587e034e43a68d4ebfb901206, type: 3}
   spellSpawnPoint: {fileID: 477513549}
   spellShootForce: 50
   chargeStartColor: {r: 0, g: 0, b: 0, a: 1}

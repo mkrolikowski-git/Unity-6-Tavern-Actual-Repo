@@ -177,7 +177,7 @@ public class spell_cast_new : MonoBehaviour
     void HandleHoldingState()
     {
         FollowSpawnPoint();
-        scaleValue = 1f;
+        scaleValue = 0.2f;
 
         if (Input.GetMouseButtonUp(0))
         {

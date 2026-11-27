@@ -1,4 +1,4 @@
-<REAPER_PROJECT 0.1 "6.81/win64" 1795169105
+<REAPER_PROJECT 0.1 "6.81/win64" 1795767737
   <NOTES 0 2
   >
   RIPPLE 0
@@ -16,8 +16,8 @@
   TIMEMODE 1 5 -1 30 0 0 -1
   VIDEO_CONFIG 0 0 256
   PANMODE 3
-  CURSOR 2.62133401244526
-  ZOOM 35.85960413809071 0 0
+  CURSOR 0.0028418107645
+  ZOOM 140.75532579320003 0 0
   VZOOMEX 6 0
   USE_REC_CFG 0
   RECMODE 1
@@ -90,7 +90,7 @@
       cWVlcu5e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAArAAAAAEAAAAAABAA
       IQAAAAQAAAAAAAAAAQAAAAAAAAAAAFlAAAAAAAAA8D8AAAAAAAAAQAEIAAAAAQAAAAAAAAAAwHJAAAAAAAAA8D8AAAAAAAAAQAEIAAAAAQAAAAAAAAAAQI9AAAAAAAAA
       8D8AAAAAAAAAQAEBAAAAAQAAAAAAAAAAiLNAAAAAAAAA8D8AAAAAAAAAQAEBAAAAAQAAAAAAAAAAAPA/AAAAAP0BAABcAQAAAgAAAA==
-      AAAQAAAA
+      AFByb2dyYW0gMQAQAAAA
     >
     FLOATPOS 0 0 0 0
     FXID {3EB608B5-8D64-49DB-9294-3725ED38691A}
@@ -106,7 +106,7 @@
   >
   <TEMPOENVEX
     EGUID {D3012092-C1F2-4910-AC8D-89922FEE6AA7}
-    ACT 1 -1
+    ACT 0 -1
     VIS 1 0 1
     LANEHEIGHT 0 0
     ARM 0
@@ -120,7 +120,7 @@
     BEAT -1
     AUTOMODE 0
     VOLPAN 1 0 -1 -1 1
-    MUTESOLO 0 2 0
+    MUTESOLO 0 0 0
     IPHASE 0
     PLAYOFFS 0 1
     ISBUS 0 0
@@ -138,9 +138,20 @@
     MIDIOUT -1
     MAINSEND 1 0
     <FXCHAIN
+      WNDRECT 374 358 736 461
       SHOW 0
       LASTSEL 0
       DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaEQ (Cockos)" reaeq.dll 0 "" 1919247729<56535472656571726561657100000000> ""
+        cWVlcu5e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAArAAAAAEAAAAAABAA
+        IQAAAAQAAAAAAAAAAQAAAKZ2vTYqi29ABHTgNPf00z8tMzMzMzPzPwEIAAAAAQAAAFf01x5KnH1AAe5Hq8fl1z8AAAAAAAAAQAEIAAAAAQAAAAHnG2J6GpJAG9ADm+oO
+        AEAAAAAAAAAAQAEBAAAAAQAAAHRKhTk1aMBAOO5W5gzi/T8AAAAAAAAAQAEBAAAAAQAAAAAAAAAAAPA/AAAAAP0BAABcAQAAAgAAAA==
+        AAAQAAAA
+      >
+      FLOATPOS 0 0 0 0
+      FXID {25DAB4D4-EA0B-4A4D-B077-9310216E5F61}
+      WAK 0 0
     >
     <ITEM
       POSITION 0
@@ -161,7 +172,7 @@
       CHANMODE 0
       GUID {EECE2B5F-324E-401C-9035-6E846940CA74}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\sfx-20261120T093447Z-1-001\sfx\litupsubway-lighter-flick-2-616939.mp3" 1
+        FILE "Reaper stuff\litupsubway-lighter-flick-2-616939.mp3" 1
       >
     >
     <ITEM
@@ -183,7 +194,7 @@
       CHANMODE 0
       GUID {A478EA94-BF2D-469F-AF04-30925398FFBC}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\sfx-20261120T093447Z-1-001\sfx\litupsubway-lighter-flick-1-616941.mp3" 1
+        FILE "Reaper stuff\litupsubway-lighter-flick-1-616941.mp3" 1
       >
     >
     <ITEM
@@ -195,7 +206,7 @@
       FADEIN 1 0.01 0 1 0 0 0
       FADEOUT 1 0.01 0 1 0 0 0
       MUTE 0 0
-      SEL 1
+      SEL 0
       IGUID {D7B50907-FEE4-4CBC-A877-79F62CC64BFE}
       IID 3
       NAME freesound_community-lighter-92182.mp3
@@ -205,7 +216,7 @@
       CHANMODE 0
       GUID {76CF5725-26B6-45F0-A126-BFF30C2BD5CF}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\freesound_community-lighter-92182.mp3" 1
+        FILE "Reaper stuff\freesound_community-lighter-92182.mp3" 1
       >
     >
     <ITEM
@@ -227,13 +238,13 @@
       CHANMODE 0
       GUID {5BD8F555-67DF-499F-AF99-31A344615E72}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\freesound_community-lighter-92182.mp3" 1
+        FILE "Reaper stuff\freesound_community-lighter-92182.mp3" 1
       >
     >
     <ITEM
-      POSITION 4.5
+      POSITION 4.19946197904239
       SNAPOFFS 0
-      LENGTH 0.68046920384062
+      LENGTH 0.22713436184725
       LOOP 1
       ALLTAKES 0
       FADEIN 1 0.01 0 1 0 0 0
@@ -249,7 +260,73 @@
       CHANMODE 0
       GUID {4A9C69FE-9155-482E-A7A9-BD56A845C8F8}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\freesound_community-lighter-92182.mp3" 1
+        FILE "Reaper stuff\freesound_community-lighter-92182.mp3" 1
+      >
+    >
+    <ITEM
+      POSITION 4.92
+      SNAPOFFS 0
+      LENGTH 0.45567741997484
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.01 0 1 0 0 0
+      FADEOUT 1 0.01 0 1 0 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {111EBC7D-A333-4F1E-A030-9F03B07CE014}
+      IID 29
+      NAME silicon-lighter.mp3
+      VOLPAN 0.693548 0 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {924C5CC3-6727-4555-B0CD-9F0067FCBB85}
+      <SOURCE MP3
+        FILE "C:\Users\mkroliko\Downloads\silicon-lighter.mp3" 1
+      >
+    >
+    <ITEM
+      POSITION 5.84
+      SNAPOFFS 0
+      LENGTH 0.35661711130469
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.01 0 1 0 0 0
+      FADEOUT 1 0.01 0 1 0 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B3616F47-58E6-42D9-BF42-F90D0F3E10EA}
+      IID 30
+      NAME lighter-strike.mp3
+      VOLPAN 1 0 1 -1
+      SOFFS 2.6151921495922
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {994E1DED-0301-420D-9AA2-77E25984C467}
+      <SOURCE MP3
+        FILE "C:\Users\mkroliko\Downloads\lighter-strike.mp3" 1
+      >
+    >
+    <ITEM
+      POSITION 6.68423021134008
+      SNAPOFFS 0
+      LENGTH 0.34672592742961
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.01 0 1 0 0 0
+      FADEOUT 1 0.155659 0 1 0 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {3C29BAB3-76F7-437F-BBC0-EB3F08230498}
+      IID 31
+      NAME lighting-a-match.mp3
+      VOLPAN 0.435484 0 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {D83A78BA-E14E-4246-B879-EEA90AA4BDAB}
+      <SOURCE MP3
+        FILE "C:\Users\mkroliko\Downloads\lighting-a-match.mp3" 1
       >
     >
   >
@@ -258,14 +335,14 @@
     PEAKCOL 16576
     BEAT -1
     AUTOMODE 0
-    VOLPAN 0.06416055343443 0 -1 -1 1
-    MUTESOLO 0 0 0
+    VOLPAN 0.37204449018951 0 -1 -1 1
+    MUTESOLO 0 2 0
     IPHASE 0
     PLAYOFFS 0 1
     ISBUS 0 0
     BUSCOMP 0 0 0 0 0
     SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0
-    SEL 0
+    SEL 1
     REC 0 0 1 0 0 0 0 0
     VU 2
     TRACKHEIGHT 0 0 0 0 0 0
@@ -279,7 +356,7 @@
     <ITEM
       POSITION 0
       SNAPOFFS 0
-      LENGTH 2.23876297652392
+      LENGTH 1.89064115787251
       LOOP 1
       ALLTAKES 0
       FADEIN 1 0.01 0 1 0 0 0
@@ -290,16 +367,16 @@
       IID 16
       NAME djartmusic-short-fire-whoosh_1-317280.mp3
       VOLPAN 1 0 1 -1
-      SOFFS 0.5
+      SOFFS 0.84812181865141
       PLAYRATE 1 1 0 -1 0 0.0025
       CHANMODE 0
       GUID {F76CD316-C558-418E-9003-755FFBB03C16}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\sfx-20261120T093447Z-1-001\sfx\djartmusic-short-fire-whoosh_1-317280.mp3" 1
+        FILE "Reaper stuff\djartmusic-short-fire-whoosh_1-317280.mp3" 1
       >
     >
     <ITEM
-      POSITION 2.69444039652437
+      POSITION 1.91111773912711
       SNAPOFFS 0
       LENGTH 2.13970266782817
       LOOP 1
@@ -307,7 +384,7 @@
       FADEIN 1 0.01 0 1 0 0 0
       FADEOUT 1 0.01 0 1 0 0 0
       MUTE 0 0
-      SEL 0
+      SEL 1
       IGUID {8160ED80-6CC9-4CC2-BB9E-324749485A39}
       IID 17
       NAME biww-big-fire-blast-whoosh-sound-effect-561961.mp3
@@ -317,7 +394,7 @@
       CHANMODE 0
       GUID {C51618A9-2D0C-4E38-87C6-D24DEDAAA4DD}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\sfx-20261120T093447Z-1-001\sfx\biww-big-fire-blast-whoosh-sound-effect-561961.mp3" 1
+        FILE "Reaper stuff\biww-big-fire-blast-whoosh-sound-effect-561961.mp3" 1
       >
     >
   >
@@ -363,7 +440,7 @@
       CHANMODE 0
       GUID {6A3F8EAF-672C-42DB-9B80-EB97CC95CA4A}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\fire-whoosh.mp3" 1
+        FILE "Reaper stuff\fire-whoosh.mp3" 1
       >
     >
     <ITEM
@@ -379,19 +456,19 @@
       IGUID {6E7F7AC7-B16F-4EBF-93BB-A76A22FB74FD}
       IID 18
       NAME floraphonic-fire-torch-whoosh-2-186586.mp3
-      VOLPAN 1 0 1 -1
+      VOLPAN 0.290323 0 1 -1
       SOFFS 0
       PLAYRATE 1 1 0 -1 0 0.0025
       CHANMODE 0
       GUID {32D2EF44-2CD4-4BA0-BEFC-A0182F33C09A}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\sfx-20261120T093447Z-1-001\sfx\floraphonic-fire-torch-whoosh-2-186586.mp3" 1
+        FILE "Reaper stuff\floraphonic-fire-torch-whoosh-2-186586.mp3" 1
       >
     >
     <ITEM
-      POSITION 1.86233380348008
+      POSITION 1.09409714433299
       SNAPOFFS 0
-      LENGTH 0.86310657596372
+      LENGTH 0.65707529553737
       LOOP 1
       ALLTAKES 0
       FADEIN 1 0.01 0 1 0 0 0
@@ -401,13 +478,79 @@
       IGUID {C1F2081B-8867-4FE4-9607-482337699C74}
       IID 24
       NAME fire-whoosh.mp3
-      VOLPAN 1 0 1 -1
-      SOFFS 0
+      VOLPAN 0.435484 0 1 -1
+      SOFFS 0.20603128042634
       PLAYRATE 1 1 0 -1 0 0.0025
       CHANMODE 0
       GUID {31DA9A50-19B9-4396-8AF5-4113C9967E14}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\fire-whoosh.mp3" 1
+        FILE "Reaper stuff\fire-whoosh.mp3" 1
+      >
+    >
+    <ITEM
+      POSITION 2.09583543881969
+      SNAPOFFS 0
+      LENGTH 0.7872951757977
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.01 0 1 0 0 0
+      FADEOUT 1 0.01 0 1 0 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7AE9847C-F98E-4279-8FF2-FE4FE1115B2C}
+      IID 32
+      NAME whoosh-flaming-torch-swift-smartsound-fx-1-00-06.mp3
+      VOLPAN 1 0 1 -1
+      SOFFS 0.09946337675754
+      PLAYRATE 1.5 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {10A81081-BB57-4D93-994E-6A63FEE6EA8F}
+      <SOURCE MP3
+        FILE "C:\Users\mkroliko\Downloads\whoosh-flaming-torch-swift-smartsound-fx-1-00-06.mp3" 1
+      >
+    >
+    <ITEM
+      POSITION 3.18282805624143
+      SNAPOFFS 0
+      LENGTH 0.71745159781575
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.01 0 1 0 0 0
+      FADEOUT 1 0.01 0 1 0 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {186473C3-C0E7-4344-AE75-DD0F40F1857C}
+      IID 32
+      NAME whoosh-flaming-torch-swift-smartsound-fx-1-00-06.mp3
+      VOLPAN 1 0 1 -1
+      SOFFS 2.7310538841757
+      PLAYRATE 1.5 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {C02D719B-B8F4-42E2-89D6-3D3ECF3822B1}
+      <SOURCE MP3
+        FILE "C:\Users\mkroliko\Downloads\whoosh-flaming-torch-swift-smartsound-fx-1-00-06.mp3" 1
+      >
+    >
+    <ITEM
+      POSITION 4.27692520057442
+      SNAPOFFS 0
+      LENGTH 0.7181192040317
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.01 0 1 0 0 0
+      FADEOUT 1 0.01 0 1 0 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {3C7BC3C5-C257-4BA5-83DE-2AF608D10E51}
+      IID 32
+      NAME whoosh-flaming-torch-swift-smartsound-fx-1-00-06.mp3
+      VOLPAN 1 0 1 -1
+      SOFFS 4.98233796940777
+      PLAYRATE 1.5 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {C4FF8571-3F1A-4DD5-9F8E-15BC524F6807}
+      <SOURCE MP3
+        FILE "C:\Users\mkroliko\Downloads\whoosh-flaming-torch-swift-smartsound-fx-1-00-06.mp3" 1
       >
     >
   >
@@ -453,7 +596,7 @@
       CHANMODE 0
       GUID {280C99B2-E6EA-4D7C-80AA-99A68A631422}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\soundreality-blazing-fire-394355.mp3" 1
+        FILE "Reaper stuff\soundreality-blazing-fire-394355.mp3" 1
       >
     >
     <ITEM
@@ -475,7 +618,7 @@
       CHANMODE 0
       GUID {142C73D2-D887-4F81-AD29-867EC60E6BA7}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\soundreality-blazing-fire-394355.mp3" 1
+        FILE "Reaper stuff\soundreality-blazing-fire-394355.mp3" 1
       >
     >
   >
@@ -521,7 +664,7 @@
       CHANMODE 0
       GUID {9570F605-8D2D-4E70-A034-DE9280E02F46}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\sfx-20261120T093447Z-1-001\sfx\kauasilbershlachparodes-generic-fire-493989.mp3" 1
+        FILE "Reaper stuff\kauasilbershlachparodes-generic-fire-493989.mp3" 1
       >
     >
     <ITEM
@@ -543,7 +686,7 @@
       CHANMODE 0
       GUID {5B15B86C-3085-4A67-AA64-E93883B2373E}
       <SOURCE MP3
-        FILE "C:\Users\mkroliko\Downloads\sfx-20261120T093447Z-1-001\sfx\kauasilbershlachparodes-generic-fire-493989.mp3" 1
+        FILE "Reaper stuff\kauasilbershlachparodes-generic-fire-493989.mp3" 1
       >
     >
   >
